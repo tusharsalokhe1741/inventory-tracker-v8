@@ -1,0 +1,13 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // StockFlow stores one synced business state document here.
+    // This simple rule is for testing and private demo use.
+    // Before giving the website to a real shop, replace this with
+    // Firebase Authentication rules so only the shop owner can read/write.
+    match /stockflow/{documentId} {
+      allow read, write: if true;
+    }
+  }
+}

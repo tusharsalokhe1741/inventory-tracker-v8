@@ -1,0 +1,7 @@
+{
+  "description": "StockFlow inventory and warehouse management website",
+  "name": "stockflow",
+  "private": true,
+  "type": "module",
+  "version": "2.3.0"
+}

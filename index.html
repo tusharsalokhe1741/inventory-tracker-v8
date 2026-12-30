@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockFlow | Inventory & Warehouse Management</title>
+  <meta name="description" content="StockFlow is a professional inventory and warehouse management system for products, stock, purchases, sales, suppliers, warehouses, reports and alerts." />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-dot dot-1">✦</span><span class="ambient-dot dot-2">✦</span>
+    <span class="ambient-dot dot-3">✦</span><span class="ambient-dot dot-4">✦</span>
+    <span class="ambient-dot dot-5">✦</span><span class="ambient-dot dot-6">✦</span>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="StockFlow logo" class="brand-logo" />
+        <div class="brand-text">
+          <strong>Stock<span>Flow</span></strong>
+          <span>Inventory Suite</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <p class="nav-label">Workspace</p>
+        <button class="nav-item" data-nav="dashboard"><span class="nav-icon" data-icon="home"></span><span>Dashboard</span></button>
+        <button class="nav-item" data-nav="products"><span class="nav-icon" data-icon="box"></span><span>Products</span></button>
+        <button class="nav-item" data-nav="stock"><span class="nav-icon" data-icon="exchange"></span><span>Stock</span></button>
+        <button class="nav-item" data-nav="purchases"><span class="nav-icon" data-icon="download"></span><span>Purchases</span></button>
+        <button class="nav-item" data-nav="sales"><span class="nav-icon" data-icon="trending"></span><span>Sales & Orders</span></button>
+        <button class="nav-item" data-nav="suppliers"><span class="nav-icon" data-icon="users"></span><span>Suppliers</span></button>
+        <button class="nav-item" data-nav="warehouses"><span class="nav-icon" data-icon="warehouse"></span><span>Warehouses</span></button>
+        <button class="nav-item" data-nav="reports"><span class="nav-icon" data-icon="chart"></span><span>Reports</span></button>
+
+        <p class="nav-label">System</p>
+        <button class="nav-item" data-nav="notifications">
+          <span class="nav-icon" data-icon="bell"></span><span>Notifications</span>
+          <span class="nav-badge" id="side-notification-count" hidden>0</span>
+        </button>
+        <button class="nav-item" data-nav="settings"><span class="nav-icon" data-icon="sliders"></span><span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-card">
+        <strong id="sidebar-business-name">StockFlow Business</strong>
+        <span id="sidebar-business-meta">INR · Tax 0%</span>
+        <span class="sync-pill" id="sync-status"><i></i>Local demo mode</span>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open or collapse sidebar"><span class="btn-icon" data-icon="menu"></span></button>
+        <div class="page-heading">
+          <span class="breadcrumb">StockFlow / <span id="breadcrumb-page">Dashboard</span></span>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+
+        <button class="search-trigger" id="search-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <span class="search-trigger-icon" data-icon="search" aria-hidden="true"></span>
+          <span>Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button class="top-pill alerts-pill" data-nav="notifications" type="button">
+          <span class="btn-icon" data-icon="bell" aria-hidden="true"></span><span>Alerts</span>
+          <span class="dot-badge" id="top-notification-count" hidden>0</span>
+        </button>
+
+        <button class="icon-btn theme-btn" id="theme-btn" aria-label="Switch theme" title="Change theme">
+          <span class="theme-icon" data-icon="palette" aria-hidden="true"></span>
+        </button>
+
+        <button class="admin-chip" id="profile-btn" type="button" aria-haspopup="dialog" aria-expanded="false" title="Open profile panel">
+          <span class="avatar" id="admin-avatar">A</span>
+          <span class="admin-chip-text"><strong id="admin-name">Admin</strong></span>
+          <span class="profile-chevron" data-icon="chevronDown" aria-hidden="true"></span>
+        </button>
+
+        <button class="top-pill settings-pill" data-nav="settings" type="button"><span class="btn-icon" data-icon="sliders" aria-hidden="true"></span><span>Settings</span></button>
+        <button class="create-btn" data-action="add-product" type="button"><span class="btn-icon" data-icon="plus"></span>Create</button>
+      </header>
+
+      <aside class="profile-panel" id="profile-panel" role="dialog" aria-label="Profile panel" aria-hidden="true">
+        <div class="profile-panel-head">
+          <span class="avatar" id="profile-avatar">A</span>
+          <div>
+            <strong id="profile-name">Admin</strong>
+            <small id="profile-business">StockFlow Business</small>
+          </div>
+        </div>
+        <div class="profile-menu">
+          <button type="button" data-nav="settings"><span class="menu-icon" data-icon="sliders"></span>Settings<small class="menu-chevron" data-icon="chevronRight"></small></button>
+          <button type="button" data-nav="notifications"><span class="menu-icon" data-icon="bell"></span>Notifications<small class="menu-chevron" data-icon="chevronRight"></small></button>
+          <button type="button" data-action="theme-toggle"><span class="menu-icon" data-icon="palette"></span>Appearance<small id="profile-theme-label">Emerald</small></button>
+          <button type="button" data-nav="reports"><span class="menu-icon" data-icon="chart"></span>Reports<small class="menu-chevron" data-icon="chevronRight"></small></button>
+        </div>
+        <div class="profile-theme-picker" aria-label="Theme picker">
+          <span>Theme</span>
+          <div>
+            <button type="button" data-action="theme-set" data-theme-value="emerald" title="Emerald"><i class="swatch emerald"></i></button>
+            <button type="button" data-action="theme-set" data-theme-value="emerald-dark" title="Emerald Night"><i class="swatch emerald-dark"></i></button>
+            <button type="button" data-action="theme-set" data-theme-value="ocean" title="Ocean Mist"><i class="swatch ocean"></i></button>
+            <button type="button" data-action="theme-set" data-theme-value="midnight" title="Midnight Dark"><i class="swatch midnight"></i></button>
+          </div>
+        </div>
+      </aside>
+
+      <main id="view" class="view" tabindex="-1"></main>
+      <footer class="app-footer">StockFlow · Inventory value uses weighted average cost · Every stock change creates a movement record</footer>
+    </section>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" aria-hidden="true">
+    <button class="search-backdrop" id="search-backdrop" type="button" aria-label="Close search"></button>
+    <section class="search-sheet" role="dialog" aria-modal="true" aria-label="Search StockFlow">
+      <div class="search-sheet-bar">
+        <span class="search-sheet-icon" data-icon="search" aria-hidden="true"></span>
+        <input id="global-search" type="search" placeholder="Search products, SKU, suppliers, orders..." autocomplete="off" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="search-quick">
+        <span>Quick:</span>
+        <button type="button" data-search-query="low">Low stock</button>
+        <button type="button" data-nav="products">Products</button>
+        <button type="button" data-nav="purchases">Purchases</button>
+        <button type="button" data-nav="sales">Sales</button>
+        <button type="button" data-nav="suppliers">Suppliers</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-sheet-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </section>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button data-nav="dashboard"><span class="mobile-icon" data-icon="home"></span><small>Home</small></button>
+    <button data-nav="products"><span class="mobile-icon" data-icon="box"></span><small>Products</small></button>
+    <button id="mobile-search-btn"><span class="mobile-icon" data-icon="search"></span><small>Search</small></button>
+    <button data-nav="sales"><span class="mobile-icon" data-icon="trending"></span><small>Sales</small></button>
+    <button id="mobile-more-btn"><span class="mobile-icon" data-icon="more"></span><small>More</small></button>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="confirm-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

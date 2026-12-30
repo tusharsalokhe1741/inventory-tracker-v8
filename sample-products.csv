@@ -1,0 +1,4 @@
+name,sku,barcode,category,brand,purchasePrice,sellingPrice,minStock,unit,description
+Wireless Mouse M220,ELEC-MOU-220,890100000137,Electronics,Nova,650,995,15,pcs,Demo import product
+USB-C Fast Charger 25W,ELEC-CHG-25W,890100000274,Electronics,Nova,420,699,20,pcs,Demo import product
+Basmati Rice 5kg,GROC-RIC-5KG,890100000822,Grocery,GoldenGrain,480,625,20,bags,Demo import product
